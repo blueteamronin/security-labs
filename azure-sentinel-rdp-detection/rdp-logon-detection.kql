@@ -1,0 +1,9 @@
+// Microsoft Sentinel analytics rule: successful interactive RDP logons by real accounts
+// Event 4624 = successful logon, LogonType 10 = RemoteInteractive (RDP)
+// Filters out SYSTEM and machine accounts (ending in $)
+SecurityEvent
+| where EventID == 4624
+| where LogonType == 10
+| where Account !has "SYSTEM" and Account !endswith "$"
+| project TimeGenerated, Computer, Account, IpAddress, LogonType
+| sort by TimeGenerated desc
